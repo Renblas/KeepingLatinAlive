@@ -13,6 +13,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-y: scroll;
+
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -24,6 +25,7 @@ body::-webkit-scrollbar {
 html {
   scroll-behavior: smooth;
   overflow-y: scroll;
+
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -55,7 +57,18 @@ html::-webkit-scrollbar {
   transform: translateY(0);
 }
 
+/* Scrollbar hiding utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Markdown content styling */
+
 .markdown-content h1 {
   font-size: 2rem;
   font-weight: bold;
@@ -116,4 +129,11 @@ html::-webkit-scrollbar {
 
 .markdown-content li {
   margin-bottom: 0.5rem;
+}
+
+body {
+  background-color: #450a0a; /* Tailwind bg-red-950 */
+}
+html {
+  background-color: #450a0a; /* Tailwind bg-red-950 */
 }

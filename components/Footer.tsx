@@ -20,11 +20,11 @@ export default function Footer() {
                   About Us
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link href="/resources" className="hover:text-amber-300 transition-colors">
                   Resources
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link href="/privacy" className="hover:text-amber-300 transition-colors">
                   Privacy

@@ -2,17 +2,20 @@
 
 import { useState } from 'react';
 import type { QuizComponent as QuizComponentType } from '../../types/lesson';
+import { saveQuizResult } from '../../app/actions/progress';
 
 interface QuizComponentProps {
   component: QuizComponentType;
+  slug: string;
 }
 
-export default function QuizComponent({ component }: QuizComponentProps) {
+export default function QuizComponent({ component, slug }: QuizComponentProps) {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [score, setScore] = useState(0);
   const [completed, setCompleted] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const question = component.questions[currentQuestion];
 
@@ -31,13 +34,21 @@ export default function QuizComponent({ component }: QuizComponentProps) {
     }
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentQuestion < component.questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
       setSelectedAnswer(null);
       setShowResult(false);
     } else {
-      setCompleted(true);
+      setSaving(true);
+      try {
+        await saveQuizResult(slug, score, component.questions.length);
+        setCompleted(true);
+      } catch (error) {
+        console.error('Error saving quiz result:', error);
+      } finally {
+        setSaving(false);
+      }
     }
   };
 

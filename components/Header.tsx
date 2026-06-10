@@ -23,9 +23,9 @@ export default function PublicHeader() {
           <Link href="/about" className="text-amber-100 hover:text-amber-300 transition-colors font-medium">
             About
           </Link>
-          <Link href="/resources" className="text-amber-100 hover:text-amber-300 transition-colors font-medium">
+          {/* <Link href="/resources" className="text-amber-100 hover:text-amber-300 transition-colors font-medium">
             Resources
-          </Link>
+          </Link> */}
 
           <SignedOut>
             <SignInButton mode="modal">
